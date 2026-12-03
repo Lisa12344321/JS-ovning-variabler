@@ -45,6 +45,8 @@
         }
         button:hover { background: #ff6b81; }
 
+        button:disabled { background: #8b3945; }
+
         /* CSS-klass som ska aktiveras via JS i Uppgift 3 */
         .legendary { 
             border-color: #f1c40f; 
@@ -69,8 +71,10 @@
 
         <div class="btn-grid">
             <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
-            <button onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
-            <button onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
+            <button onclick="buySword() ; this.textContent = '2. Magiskt Svärd (Köpt)'">2. Köp Magiskt Svärd (-50 Guld)</button>
+            <button onclick="makeLegendary() ; this.disabled = true">3. Bli Legend (Guldram)</button>
+            <button onclick="changeName()">4. Byt namn</button>
+        
         </div>
     </div>
 
@@ -78,6 +82,7 @@
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
         let guld = 100;
+        
 
         // -------------------------------------------------------------
         // UPPGIFT 1: Funktionen levelUp()
@@ -89,8 +94,10 @@
         function levelUp() {
             // Skriv din kod här:
             level += 1
+            guld += 25
+            document.getElementById('charGold').textContent = guld
             document.getElementById('charLevel').textContent = level
-            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level!"
+            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och tjänade 25 guld!"
         }
 
         // -------------------------------------------------------------
@@ -122,9 +129,20 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
+            level *= 2
+            guld += 200
+            document.getElementById('charLevel').textContent = level
+            document.getElementById('charGold').textContent = guld
             document.getElementById('charTitle').textContent = "Legendarisk Mästare"
-            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status!"
+            document.getElementById('charTitle').style.color = "#f1c40f"
+            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status och har fått dubbelt så hög level och +200 guld!"
             document.getElementById('characterCard').classList.add("legendary")
+        }
+
+        function changeName() {
+            let nyttNamn = prompt("Vad ska du heta?");
+            document.getElementById('gameTitle').textContent = nyttNamn
+            document.getElementById('statusMsg').textContent = "Du heter nu " + nyttNamn + "!"
         }
     </script>
 </body>
